@@ -55,15 +55,11 @@ class SIBITranslator:
     
     def translate(self):
         cap = cv2.VideoCapture(0)
-        
         while True:
             ret, frame = cap.read()
             if not ret:
                 break
                 
-            # Flip the frame horizontally for a later selfie-view display
-            frame = cv2.flip(frame, 1)
-            
             # Convert BGR to RGB
             rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
             
